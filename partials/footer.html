@@ -1,0 +1,92 @@
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>Join the Chronics Club</h2>
+          <p>New drops, private sales and 10% off your next order.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="newsletterEmail">Email address</label>
+          <input id="newsletterEmail" type="email" placeholder="Enter your email" autocomplete="email" required />
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+          <p class="newsletter-note" id="newsletterNote" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Chronics home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 44"><path d="M13 14v-3a7 7 0 0 1 14 0v3" fill="none" stroke="#f43f7f" stroke-width="3" stroke-linecap="round"/><rect x="3" y="13" width="34" height="29" rx="7" fill="#f43f7f"/><path d="M25 23.5a6 6 0 1 0 0 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="logo-text"><strong>Chronics</strong><small>Style, Your Way</small></span>
+          </a>
+          <p>Everyday fashion in happy colours, delivered worldwide with easy 30-day returns.</p>
+          <p class="footer-contact"><svg class="ico" viewBox="0 0 24 24"><use href="#i-call" /></svg><a href="tel:+18005678900">+1 800 567 8900</a></p>
+          <p class="footer-contact"><svg class="ico" viewBox="0 0 24 24"><use href="#i-mail" /></svg><a href="mailto:hello@chronics.example">hello@chronics.example</a></p>
+        </div>
+        <nav aria-label="Shop">
+          <h3>Shop</h3>
+          <a href="collection.html">All Products</a>
+          <a href="collection.html?cat=Dresses">Dresses</a>
+          <a href="collection.html?cat=Tops">Tops</a>
+          <a href="collection.html?cat=Outerwear">Jackets</a>
+          <a href="collection.html?sale=1">Sale</a>
+        </nav>
+        <nav aria-label="Help">
+          <h3>Help</h3>
+          <a href="#footer">Shipping</a>
+          <a href="#footer">Returns &amp; Exchanges</a>
+          <a href="#footer">Size Guide</a>
+          <a href="#footer">Track Order</a>
+          <a href="#footer">FAQs</a>
+        </nav>
+        <nav aria-label="Company">
+          <h3>Company</h3>
+          <a href="#footer">About Us</a>
+          <a href="index.html#reviews">Reviews</a>
+          <a href="#footer">Careers</a>
+          <a href="#footer">Privacy Policy</a>
+          <a href="#footer">Terms of Service</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <div class="container footer-inner">
+          <span>© Chronics. Demo storefront.</span>
+          <span class="pay-list" aria-label="Accepted payment methods"><i>VISA</i><i>Mastercard</i><i>PayPal</i><i>Apple Pay</i></span>
+        </div>
+      </div>
+    </footer>
+
+    <button class="offer-fab" id="openOffer" type="button">
+      <svg class="ico" viewBox="0 0 24 24"><use href="#i-tag" /></svg>Get 40% OFF
+    </button>
+
+    <!-- Offer pop-up -->
+    <dialog class="offer" id="offer" aria-labelledby="offerTitle">
+      <button class="offer-close" id="offerClose" aria-label="Close offer"><svg viewBox="0 0 24 24"><use href="#i-close" /></svg></button>
+      <div class="offer-art">
+        <div class="offer-photo" id="offerPhoto"></div>
+        <div class="offer-burst"><small>Up to</small><strong>40%</strong><small>OFF</small></div>
+      </div>
+      <div class="offer-body">
+        <p class="hero-eyebrow">Limited Time Offer</p>
+        <h2 id="offerTitle">Get <span class="pink">40% OFF</span> your first order</h2>
+        <p class="offer-text">Join the Chronics list and unlock your welcome code, plus early access to new arrivals.</p>
+        <form class="offer-form" id="offerForm" novalidate>
+          <label class="sr-only" for="offerEmail">Email address</label>
+          <input id="offerEmail" type="email" placeholder="Enter your email" autocomplete="email" required />
+          <button class="btn btn-primary" type="submit">Get My Code</button>
+          <p class="offer-error" id="offerError" role="alert" hidden>Enter a valid email address to get your code.</p>
+        </form>
+        <div class="offer-code" id="offerCode" hidden>
+          <span>Your code</span>
+          <strong id="offerCodeText">CHRONICS40</strong>
+          <button class="btn btn-ghost" id="copyCode" type="button">Copy code</button>
+        </div>
+        <button class="offer-skip" id="offerSkip" type="button">No thanks, I'll pay full price</button>
+        <p class="offer-fine">Offer ends Sunday. One use per customer.</p>
+      </div>
+    </dialog>

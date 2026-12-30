@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop All — Chronics</title>
+    <meta name="description" content="Browse dresses, tops, jackets and more at Chronics." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-page="collection">
+    <!--@include sprite-->
+    <!--@include header-->
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span id="crumbCurrent">Shop</span></nav>
+          <h1 id="collectionTitle">Shop All</h1>
+          <p id="collectionSub">Everyday fashion in happy colours.</p>
+        </div>
+      </section>
+
+      <section class="container shop">
+        <aside class="filters" aria-label="Filters">
+          <div class="filter-group">
+            <h2>Category</h2>
+            <div id="catFilters" class="filter-list"></div>
+          </div>
+          <div class="filter-group">
+            <h2>Price</h2>
+            <label class="range-label" for="priceRange">Up to <strong id="priceValue">$50</strong></label>
+            <input id="priceRange" type="range" min="20" max="50" step="5" value="50" />
+          </div>
+          <div class="filter-group">
+            <h2>Offers</h2>
+            <label class="check"><input type="checkbox" id="saleOnly" /> <span>On sale</span></label>
+            <label class="check"><input type="checkbox" id="newOnly" /> <span>New arrivals</span></label>
+          </div>
+          <button class="btn btn-outline" id="clearFilters" type="button">Clear filters</button>
+        </aside>
+
+        <div class="shop-main">
+          <div class="shop-bar">
+            <p id="resultCount" role="status"></p>
+            <label class="sort">Sort by
+              <select id="sortBy">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="rating">Top rated</option>
+                <option value="discount">Biggest discount</option>
+              </select>
+            </label>
+          </div>
+          <div class="products shop-grid" id="shopGrid"></div>
+          <div class="empty" id="shopEmpty" hidden>
+            <h2>No products match those filters</h2>
+            <p>Try a higher price limit or clear the filters.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--@include footer-->
+
+    <script type="module" src="/src/collection.js"></script>
+  </body>
+</html>
