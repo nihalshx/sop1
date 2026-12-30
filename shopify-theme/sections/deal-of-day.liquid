@@ -1,0 +1,64 @@
+{%- assign product = section.settings.product -%}
+<section class="container deal">
+  <div class="deal-card" data-reveal>
+    {%- if product != blank -%}
+      {%- assign variant = product.selected_or_first_available_variant -%}
+      <a class="deal-photo" href="{{ product.url }}">
+        {% render 'product-badge', product: product %}
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 720px) 40vw, 100vw', alt: product.featured_media.alt }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'art placeholder' }}
+        {%- endif -%}
+      </a>
+    {%- else -%}
+      <div class="deal-photo">{{ 'product-apparel-1' | placeholder_svg_tag: 'art placeholder' }}</div>
+    {%- endif -%}
+
+    <div class="deal-copy">
+      <p class="hero-eyebrow">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>
+        {{ section.settings.eyebrow | escape }}
+      </p>
+      <h2>{% if product != blank %}{{ product.title }}{% else %}Choose a product{% endif %}</h2>
+      {%- if product != blank -%}
+        {% render 'price', price: variant.price, compare: variant.compare_at_price %}
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="deal-text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+
+      <div class="countdown" role="timer" aria-label="Time left on this deal" data-countdown="{{ section.settings.ends_at | escape }}">
+        <div><strong data-unit="d">00</strong><small>Days</small></div>
+        <div><strong data-unit="h">00</strong><small>Hours</small></div>
+        <div><strong data-unit="m">00</strong><small>Mins</small></div>
+        <div><strong data-unit="s">00</strong><small>Secs</small></div>
+      </div>
+
+      {%- if product != blank -%}
+        <div class="hero-cta">
+          {%- if product.has_only_default_variant and product.available -%}
+            {%- form 'product', product, data-ajax-cart: 'card' -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <button class="btn btn-primary" type="submit">Add to Cart</button>
+            {%- endform -%}
+          {%- endif -%}
+          <a class="btn btn-outline" href="{{ product.url }}">View Details</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Deal of the day",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Deal of the Day" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Today only. When the timer hits zero, the price goes back up." },
+    { "type": "text", "id": "ends_at", "label": "Deal ends", "info": "Date and time, for example 2027-01-31 23:59. Leave empty to count down to midnight every day." }
+  ],
+  "presets": [{ "name": "Deal of the day" }]
+}
+{% endschema %}

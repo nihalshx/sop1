@@ -1,0 +1,123 @@
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | times: 100
+  assign to_free = threshold | minus: cart.total_price
+  if threshold > 0
+    assign progress = cart.total_price | times: 100 | divided_by: threshold | at_most: 100
+  endif
+-%}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span>/</span><span>Cart</span></nav>
+    <h1>Your Cart</h1>
+  </div>
+</section>
+
+<section class="container cart-page">
+  {%- if cart.item_count == 0 -%}
+    <div class="empty">
+      <span class="empty-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"></use></svg></span>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <a class="btn btn-primary" href="{{ routes.all_products_collection_url }}">
+        Start Shopping
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
+    </div>
+  {%- else -%}
+    <form class="cart-grid" action="{{ routes.cart_url }}" method="post" data-cart-form>
+      <div class="cart-lines">
+        {%- if threshold > 0 -%}
+          <div class="ship-meter">
+            <p>
+              {%- if to_free > 0 -%}
+                Add <strong>{{ to_free | money }}</strong> more for free shipping
+              {%- else -%}
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+                You've unlocked <strong>free shipping</strong>
+              {%- endif -%}
+            </p>
+            <div class="meter" role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress }}">
+              <span style="width: {{ progress }}%;"></span>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- for item in cart.items -%}
+          <article class="line">
+            <a class="line-photo" href="{{ item.url }}">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'art placeholder' }}
+              {%- endif -%}
+            </a>
+            <div class="line-info">
+              <h2><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+              {%- unless item.product.has_only_default_variant -%}
+                <p>{{ item.variant.title | escape }}</p>
+              {%- endunless -%}
+              {% render 'price', price: item.final_price, compare: item.variant.compare_at_price %}
+              {%- for discount in item.line_level_discount_allocations -%}
+                <p class="code-note">
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tag"></use></svg>
+                  {{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})
+                </p>
+              {%- endfor -%}
+            </div>
+            <div class="qty" role="group" aria-label="Quantity for {{ item.product.title | escape }}">
+              <button type="button" data-qty-step="-1" aria-label="Decrease quantity"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+              <input class="qty-input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity" data-cart-qty>
+              <button type="button" data-qty-step="1" aria-label="Increase quantity"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+            </div>
+            <strong class="line-total">{{ item.final_line_price | money }}</strong>
+            <a class="line-remove" href="{{ item.url_to_remove }}" aria-label="Remove {{ item.product.title | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"></use></svg>
+            </a>
+          </article>
+        {%- endfor -%}
+        <a class="continue" href="{{ routes.all_products_collection_url }}">← Continue shopping</a>
+      </div>
+
+      <aside class="summary" aria-label="Order summary">
+        <h2>Order Summary</h2>
+
+        <div class="code-form" data-code-form>
+          <label class="sr-only" for="discount-code">Discount code</label>
+          <input id="discount-code" type="text" placeholder="Discount code" autocomplete="off" data-code-input>
+          <button class="btn btn-outline" type="button" data-code-apply>Apply</button>
+        </div>
+        {%- if section.settings.code_hint != blank -%}
+          <p class="code-note hint">{{ section.settings.code_hint | escape }}</p>
+        {%- endif -%}
+
+        <dl>
+          <div><dt>Subtotal</dt><dd>{{ cart.items_subtotal_price | money }}</dd></div>
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="saving"><dt>{{ discount.title | escape }}</dt><dd>-{{ discount.total_allocated_amount | money }}</dd></div>
+          {%- endfor -%}
+          <div class="grand"><dt>Total</dt><dd>{{ cart.total_price | money }}</dd></div>
+        </dl>
+        <p class="code-note hint">Taxes and shipping are calculated at checkout.</p>
+
+        <button class="btn btn-primary checkout" type="submit" name="checkout">
+          Checkout
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </button>
+        <noscript><button class="btn btn-outline checkout" type="submit" name="update">Update cart</button></noscript>
+        <p class="secure">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+          Secure checkout
+        </p>
+      </aside>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart page",
+  "settings": [
+    { "type": "text", "id": "code_hint", "label": "Discount code hint", "default": "Try CHRONICS40 for 40% off your first order.", "info": "Leave empty to hide. The code must exist under Discounts in Shopify admin." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,92 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a><span>/</span><span>{{ collection.title }}</span>
+    </nav>
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- paginate collection.products by section.settings.per_page -%}
+  <section class="container shop{% if collection.filters == empty %} shop-wide{% endif %}">
+    {%- if collection.filters != empty -%}
+      <aside class="filters" aria-label="Filters">
+        <form id="filter-form" data-filter-form>
+          {%- for filter in collection.filters -%}
+            <div class="filter-group">
+              <h2>{{ filter.label | escape }}</h2>
+              {%- case filter.type -%}
+                {%- when 'list', 'boolean' -%}
+                  <div class="filter-checks">
+                    {%- for value in filter.values -%}
+                      <label class="check">
+                        <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                        <span>{{ value.label | escape }} <small>({{ value.count }})</small></span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                {%- when 'price_range' -%}
+                  <div class="price-inputs">
+                    <label>
+                      <span class="sr-only">Minimum price</span>
+                      <input type="number" name="{{ filter.min_value.param_name }}" min="0" placeholder="Min" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %}>
+                    </label>
+                    <span>to</span>
+                    <label>
+                      <span class="sr-only">Maximum price</span>
+                      <input type="number" name="{{ filter.max_value.param_name }}" min="0" placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %}>
+                    </label>
+                  </div>
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+          <input type="hidden" name="sort_by" value="{{ collection.sort_by | default: collection.default_sort_by }}" data-sort-field>
+          <noscript><button class="btn btn-primary" type="submit">Apply</button></noscript>
+          <a class="btn btn-outline" href="{{ collection.url }}">Clear filters</a>
+        </form>
+      </aside>
+    {%- endif -%}
+
+    <div class="shop-main">
+      <div class="shop-bar">
+        <p role="status">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+        <label class="sort">
+          Sort by
+          <select data-sort-select>
+            {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <div class="products shop-grid" data-product-grid>
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty">
+          <h2>No products match those filters</h2>
+          <p>Try removing a filter or clearing them all.</p>
+          <a class="btn btn-outline" href="{{ collection.url }}">Clear filters</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection page",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 24, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}

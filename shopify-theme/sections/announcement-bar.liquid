@@ -1,0 +1,53 @@
+<div class="topbar">
+  <div class="container topbar-inner">
+    {%- for block in section.blocks -%}
+      <span {% unless forloop.first %}class="hide-sm"{% endunless %} {{ block.shopify_attributes }}>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{{ block.settings.icon }}"></use></svg>
+        {{- block.settings.text | escape -}}
+      </span>
+    {%- endfor -%}
+    {%- if section.settings.phone != blank -%}
+      <a class="hide-md" href="tel:{{ section.settings.phone | remove: ' ' }}">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-call"></use></svg>
+        {{- section.settings.phone | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "max_blocks": 3,
+  "settings": [{ "type": "text", "id": "phone", "label": "Phone number", "default": "+1 800 567 8900" }],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" },
+            { "value": "phone-app", "label": "Phone" },
+            { "value": "tag", "label": "Tag" },
+            { "value": "shield", "label": "Shield" }
+          ]
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Free Shipping on Orders Over $50" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "message", "settings": { "icon": "truck", "text": "Free Shipping on Orders Over $50" } },
+      { "type": "message", "settings": { "icon": "return", "text": "Easy 30-Day Returns" } },
+      { "type": "message", "settings": { "icon": "phone-app", "text": "Extra 10% Off on App" } }
+    ]
+  }
+}
+{% endschema %}

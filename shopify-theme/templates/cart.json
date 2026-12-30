@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": { "type": "main-cart", "settings": {} },
+    "trending": {
+      "type": "featured-products",
+      "blocks": { "t1": { "type": "tab", "settings": { "title": "Best Seller", "collection": "all" } } },
+      "block_order": ["t1"],
+      "settings": { "heading": "You May Also Like", "limit": 5, "show_view_all": false }
+    }
+  },
+  "order": ["main", "trending"]
+}

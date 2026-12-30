@@ -1,0 +1,19 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a><span>/</span><a href="{{ blog.url }}">{{ blog.title }}</a><span>/</span><span>{{ article.title }}</span>
+    </nav>
+    <h1>{{ article.title }}</h1>
+    <p>{{ article.published_at | date: format: 'date' }} · {{ article.author }}</p>
+  </div>
+</section>
+<article class="container narrow rte page-body">
+  {%- if article.image -%}
+    {{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600, 1200', sizes: '(min-width: 800px) 760px, 100vw', alt: article.title }}
+  {%- endif -%}
+  {{ article.content }}
+</article>
+
+{% schema %}
+{ "name": "Blog post" }
+{% endschema %}

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Chronics",
+    "theme_version": "1.0.0",
+    "theme_author": "Chronics",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_accent", "label": "Accent (buttons, badges, prices)", "default": "#f43f7f" },
+      { "type": "color", "id": "color_secondary", "label": "Secondary (announcement bar, newsletter)", "default": "#6a4fc4" },
+      { "type": "color", "id": "color_ink", "label": "Headings and footer", "default": "#17133a" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [{ "type": "font_picker", "id": "type_font", "label": "Font", "default": "poppins_n4" }]
+  },
+  {
+    "name": "Badges",
+    "settings": [
+      { "type": "checkbox", "id": "show_sale_badge", "label": "Show discount percentage on sale products", "default": true },
+      { "type": "range", "id": "new_badge_days", "label": "Show \"New\" badge for this many days after publishing", "min": 0, "max": 60, "step": 5, "default": 30, "info": "Products tagged \"new\" always show the badge. Set to 0 to use the tag only." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold", "default": 50, "info": "In your store currency. Shows a progress bar on the cart page. Leave empty to hide it." }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [{ "type": "image_picker", "id": "favicon", "label": "Favicon image" }]
+  }
+]

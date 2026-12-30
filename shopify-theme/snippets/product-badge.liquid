@@ -1,0 +1,26 @@
+{%- comment -%}
+  Discount percentage badge for sale products, otherwise a "New" badge for
+  products tagged "new" or published within the configured number of days.
+  Accepts: product
+{%- endcomment -%}
+{%- liquid
+  assign price = product.selected_or_first_available_variant.price
+  assign compare = product.selected_or_first_available_variant.compare_at_price
+  assign is_new = false
+  if product.tags contains 'new'
+    assign is_new = true
+  elsif settings.new_badge_days > 0
+    assign now = 'now' | date: '%s' | plus: 0
+    assign published = product.published_at | date: '%s' | plus: 0
+    assign age_days = now | minus: published | divided_by: 86400
+    if age_days <= settings.new_badge_days
+      assign is_new = true
+    endif
+  endif
+-%}
+{%- if compare > price and settings.show_sale_badge -%}
+  {%- assign off = compare | minus: price | times: 100.0 | divided_by: compare | round -%}
+  <span class="badge" data-badge>-{{ off }}%</span>
+{%- elsif is_new -%}
+  <span class="badge badge-new" data-badge>New</span>
+{%- endif -%}

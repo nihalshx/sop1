@@ -1,0 +1,10 @@
+{%- comment -%}
+  Renders a price with the compare-at price struck through when on sale.
+  Accepts: price, compare (both in cents)
+{%- endcomment -%}
+<p class="price">
+  <span class="now{% if compare > price %} sale{% endif %}">{{ price | money }}</span>
+  {%- if compare > price -%}
+    <s>{{ compare | money }}</s>
+  {%- endif -%}
+</p>

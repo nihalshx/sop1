@@ -1,0 +1,19 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "m1": { "type": "message", "settings": { "icon": "truck", "text": "Free Shipping on Orders Over $50" } },
+        "m2": { "type": "message", "settings": { "icon": "return", "text": "Easy 30-Day Returns" } },
+        "m3": { "type": "message", "settings": { "icon": "phone-app", "text": "Extra 10% Off on App" } }
+      },
+      "block_order": ["m1", "m2", "m3"],
+      "settings": {}
+    },
+    "header": { "type": "header", "settings": {} },
+    "category-bar": { "type": "category-bar", "settings": {} }
+  },
+  "order": ["announcement-bar", "header", "category-bar"]
+}

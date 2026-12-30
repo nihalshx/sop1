@@ -1,0 +1,26 @@
+<div class="catbar">
+  <div class="container catbar-inner">
+    <div class="catbar-links">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <a class="chat-btn" href="{{ section.settings.button_link | default: '#' }}">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"></use></svg>
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Category bar",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Create a menu with your top categories and choose it here." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Need Help? Chat Now" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

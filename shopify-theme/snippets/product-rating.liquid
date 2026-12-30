@@ -1,0 +1,16 @@
+{%- comment -%}
+  Star rating from the standard product reviews metafields. Renders nothing
+  when a product has no reviews.
+  Accepts: product
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- if rating -%}
+  {%- assign filled = rating.rating | round -%}
+  {%- assign count = product.metafields.reviews.rating_count.value | default: 0 -%}
+  <div class="rating" role="img" aria-label="Rated {{ rating.rating }} out of {{ rating.scale_max }} from {{ count }} reviews">
+    {%- for i in (1..5) -%}
+      <svg class="star{% if i > filled %} off{% endif %}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+    {%- endfor -%}
+    <span>({{ count }})</span>
+  </div>
+{%- endif -%}

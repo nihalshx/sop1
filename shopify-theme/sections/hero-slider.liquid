@@ -1,0 +1,94 @@
+{%- assign fallbacks = 'hero-1.jpg,hero-2.jpg' | split: ',' -%}
+<section class="hero" data-hero data-autoplay="{{ section.settings.autoplay }}" aria-roledescription="carousel" aria-label="Featured offers">
+  {%- for block in section.blocks -%}
+    <div class="hero-slide{% if forloop.first %} is-active{% endif %}" style="--tone: {{ block.settings.background }};" data-hero-slide {{ block.shopify_attributes }}>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          {%- if block.settings.eyebrow != blank -%}
+            <p class="hero-eyebrow" data-hero-part>{{ block.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if forloop.first -%}<h1 class="hero-title">{%- else -%}<h2 class="hero-title">{%- endif -%}
+            <span class="clip"><span data-hero-part>{{ block.settings.line_1 | escape }}</span></span>
+            <span class="clip"><span class="pink" data-hero-part>{{ block.settings.line_2 | escape }}</span></span>
+          {%- if forloop.first -%}</h1>{%- else -%}</h2>{%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="hero-text" data-hero-part>{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+          <div class="hero-cta" data-hero-part>
+            {%- if block.settings.button_label != blank -%}
+              <a class="btn btn-primary" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}">
+                {{ block.settings.button_label | escape }}
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            {%- endif -%}
+            {%- if block.settings.button_2_label != blank -%}
+              <a class="btn btn-ghost" href="{{ block.settings.button_2_link | default: routes.collections_url }}">{{ block.settings.button_2_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="hero-art">
+          {%- if block.settings.badge_main != blank -%}
+            <div class="hero-badge" data-offer-badge>
+              <small>{{ block.settings.badge_top | escape }}</small>
+              <strong>{{ block.settings.badge_main | escape }}</strong>
+              <small>{{ block.settings.badge_bottom | escape }}</small>
+            </div>
+          {%- endif -%}
+          <div class="hero-photo" data-hero-photo>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 720px) 50vw, 100vw' }}
+            {%- elsif forloop.index0 < fallbacks.size -%}
+              <img src="{{ fallbacks[forloop.index0] | asset_url }}" alt="" width="1600" height="1200" loading="eager">
+            {%- else -%}
+              {{ 'hero-apparel-1' | placeholder_svg_tag: 'art placeholder' }}
+            {%- endif -%}
+          </div>
+          <span class="confetti c1"></span><span class="confetti c2"></span><span class="confetti c3"></span><span class="confetti c4"></span>
+          <span class="dots-grid" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="hero-dots">
+      {%- for block in section.blocks -%}
+        <button type="button" {% if forloop.first %}class="active"{% endif %} data-hero-dot="{{ forloop.index0 }}" aria-label="Show offer {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero slider",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "range", "id": "autoplay", "label": "Change slides every", "min": 0, "max": 12, "step": 1, "unit": "s", "default": 7, "info": "Set to 0 to turn autoplay off." }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Use a photo on a plain backdrop and set the background below to the same colour." },
+        { "type": "color", "id": "background", "label": "Background", "default": "#e3cdff" },
+        { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Special Offer" },
+        { "type": "text", "id": "line_1", "label": "Heading line 1", "default": "Refresh Your" },
+        { "type": "text", "id": "line_2", "label": "Heading line 2 (accent colour)", "default": "Fashion Vibe" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Grab up to 40% OFF on your first order. Limited time only!" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Now" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "Explore Collection" },
+        { "type": "url", "id": "button_2_link", "label": "Second button link" },
+        { "type": "header", "content": "Offer badge" },
+        { "type": "text", "id": "badge_top", "label": "Top line", "default": "Up to" },
+        { "type": "text", "id": "badge_main", "label": "Main text", "default": "40%", "info": "Leave empty to hide the badge." },
+        { "type": "text", "id": "badge_bottom", "label": "Bottom line", "default": "OFF" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero slider", "blocks": [{ "type": "slide" }] }]
+}
+{% endschema %}

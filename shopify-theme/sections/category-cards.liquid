@@ -1,0 +1,47 @@
+{%- assign fallbacks = 'promo-caps.jpg,promo-sunglasses.jpg,promo-shoes.jpg,promo-offer.jpg,promo-bags.jpg' | split: ',' -%}
+<section class="container promos" aria-label="Shop by category" data-reveal-group>
+  {%- for block in section.blocks -%}
+    <a class="promo" style="background: {{ block.settings.background }};" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+      {%- if block.settings.tag != blank -%}
+        <span class="promo-tag" data-badge>{{ block.settings.tag | escape }}</span>
+      {%- endif -%}
+      <span class="promo-photo">
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '(min-width: 1080px) 10vw, 25vw' }}
+        {%- elsif forloop.index0 < fallbacks.size -%}
+          <img src="{{ fallbacks[forloop.index0] | asset_url }}" alt="" width="640" height="640" loading="lazy">
+        {%- else -%}
+          {{ 'collection-apparel-1' | placeholder_svg_tag: 'art placeholder' }}
+        {%- endif -%}
+      </span>
+      <span class="promo-copy">
+        <small>{{ block.settings.kicker | escape }}</small>
+        <strong>{{ block.settings.title | escape }}</strong>
+        <em>{{ block.settings.link_label | escape }} <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></em>
+      </span>
+    </a>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Category cards",
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "color", "id": "background", "label": "Background", "default": "#ffb9e3" },
+        { "type": "text", "id": "kicker", "label": "Small text", "default": "Women" },
+        { "type": "text", "id": "title", "label": "Title", "default": "New Arrival" },
+        { "type": "text", "id": "tag", "label": "Offer tag", "default": "-20%", "info": "For example New, Hot or -20%. Leave empty to hide." },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop Now" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Category cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

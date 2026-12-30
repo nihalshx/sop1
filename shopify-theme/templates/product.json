@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "p1": { "type": "perk", "settings": { "icon": "truck", "text": "Free shipping on orders over $50" } },
+        "p2": { "type": "perk", "settings": { "icon": "return", "text": "Free 30-day returns" } },
+        "p3": { "type": "perk", "settings": { "icon": "shield", "text": "Secure checkout" } },
+        "a1": { "type": "accordion", "settings": { "heading": "Shipping & Returns", "content": "<p>Dispatched within 1 business day. Return or exchange within 30 days.</p>" } }
+      },
+      "block_order": ["p1", "p2", "p3", "a1"],
+      "settings": {}
+    },
+    "recommendations": { "type": "product-recommendations", "settings": {} }
+  },
+  "order": ["main", "recommendations"]
+}

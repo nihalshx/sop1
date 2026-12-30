@@ -1,0 +1,48 @@
+{%- assign tones = '#b79cf5,#f43f7f,#f5b92e' | split: ',' -%}
+<section class="container reviews" id="reviews">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="section-title" data-reveal>{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+  <div class="review-grid" data-reveal-group>
+    {%- for block in section.blocks -%}
+      {%- assign tone_index = forloop.index0 | modulo: 3 -%}
+      <figure class="review" {{ block.shopify_attributes }}>
+        <svg class="quote" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quote"></use></svg>
+        <div class="rating" role="img" aria-label="Rated {{ block.settings.rating }} out of 5">
+          {%- for i in (1..5) -%}
+            <svg class="star{% if i > block.settings.rating %} off{% endif %}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+          {%- endfor -%}
+        </div>
+        <blockquote>{{ block.settings.quote | escape }}</blockquote>
+        <figcaption>
+          <span class="avatar" style="--c: {{ tones[tone_index] }};">{{ block.settings.author | slice: 0 | upcase }}</span>
+          <span>
+            <strong>{{ block.settings.author | escape }}</strong>
+            <small>{{ block.settings.product | escape }}</small>
+          </span>
+        </figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "max_blocks": 6,
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Loved by Shoppers" }],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Review", "default": "Share what a real customer said about your products." },
+        { "type": "text", "id": "author", "label": "Customer name", "default": "Customer name" },
+        { "type": "text", "id": "product", "label": "Product bought", "default": "Product name" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

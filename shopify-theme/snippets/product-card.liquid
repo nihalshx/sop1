@@ -1,0 +1,45 @@
+{%- comment -%}
+  Product card used in grids. Pass no product to render a placeholder card.
+  Accepts: product, placeholder_index (optional)
+{%- endcomment -%}
+{%- if product -%}
+  {%- assign variant = product.selected_or_first_available_variant -%}
+  <article class="product">
+    {% render 'product-badge', product: product %}
+    <button class="wish" type="button" data-wish="{{ product.id }}" aria-label="Add {{ product.title | escape }} to wishlist" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"></use></svg>
+    </button>
+    <a class="product-photo" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 1080px) 20vw, 50vw', alt: product.featured_media.alt }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'art placeholder' }}
+      {%- endif -%}
+    </a>
+    <div class="product-info">
+      {% render 'product-rating', product: product %}
+      <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      {% render 'price', price: variant.price, compare: variant.compare_at_price %}
+      {%- if product.has_only_default_variant -%}
+        {%- form 'product', product, data-ajax-cart: 'card' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <button class="add" type="submit" {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <a class="add" href="{{ product.url }}">Choose Options</a>
+      {%- endif -%}
+    </div>
+  </article>
+{%- else -%}
+  {%- assign n = placeholder_index | default: 1 | modulo: 6 | plus: 1 -%}
+  <article class="product">
+    <div class="product-photo">{{ 'product-' | append: n | placeholder_svg_tag: 'art placeholder' }}</div>
+    <div class="product-info">
+      <h3>Your product name</h3>
+      <p class="price"><span class="now">{{ 2999 | money }}</span></p>
+      <span class="add is-static">Add to Cart</span>
+    </div>
+  </article>
+{%- endif -%}

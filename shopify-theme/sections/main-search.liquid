@@ -1,0 +1,40 @@
+<section class="page-hero">
+  <div class="container">
+    <h1>{% if search.performed %}Results for "{{ search.terms | escape }}"{% else %}Search{% endif %}</h1>
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="sr-only" for="search-input">Search products</label>
+      <input id="search-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products">
+      <input type="hidden" name="type" value="product">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+{%- if search.performed -%}
+  {%- paginate search.results by 12 -%}
+    <section class="container shop shop-wide">
+      <div class="shop-main">
+        {%- if search.results_count > 0 -%}
+          <div class="shop-bar"><p role="status">{{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %}</p></div>
+          <div class="products shop-grid" data-product-grid>
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}
+          <div class="empty">
+            <h2>No results found</h2>
+            <p>Check the spelling or try a more general word.</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endpaginate -%}
+{%- endif -%}
+
+{% schema %}
+{ "name": "Search results" }
+{% endschema %}

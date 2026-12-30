@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide-1": { "type": "slide", "settings": { "background": "#e3cdff", "eyebrow": "Special Offer", "line_1": "Refresh Your", "line_2": "Fashion Vibe", "text": "Grab up to 40% OFF on your first order. Limited time only!", "badge_top": "Up to", "badge_main": "40%", "badge_bottom": "OFF" } },
+        "slide-2": { "type": "slide", "settings": { "background": "#ffcbad", "eyebrow": "Summer Edit", "line_1": "Brighter Days,", "line_2": "Bolder Looks", "text": "Fresh colours and breezy fits, with an extra 10% off in the app.", "badge_top": "Extra", "badge_main": "10%", "badge_bottom": "OFF" } }
+      },
+      "block_order": ["slide-1", "slide-2"],
+      "settings": { "autoplay": 7 }
+    },
+    "categories": {
+      "type": "category-cards",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "background": "#ffb9e3", "kicker": "Caps", "title": "New Arrival", "tag": "New" } },
+        "c2": { "type": "card", "settings": { "background": "#92cded", "kicker": "Women", "title": "Sunglasses", "tag": "-15%" } },
+        "c3": { "type": "card", "settings": { "background": "#ffd5b7", "kicker": "Women's", "title": "Shoes", "tag": "-20%" } },
+        "c4": { "type": "card", "settings": { "background": "#fbea8e", "kicker": "Best Deal", "title": "Big Offer", "tag": "-40%" } },
+        "c5": { "type": "card", "settings": { "background": "#fab2d1", "kicker": "Stylish", "title": "Bags", "tag": "Hot" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5"],
+      "settings": {}
+    },
+    "trending": {
+      "type": "featured-products",
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "title": "Best Seller", "collection": "all" } },
+        "t2": { "type": "tab", "settings": { "title": "New Arrivals", "collection": "all" } },
+        "t3": { "type": "tab", "settings": { "title": "Top Rated", "collection": "all" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": { "heading": "Trending Products", "limit": 5, "show_view_all": true }
+    },
+    "features": {
+      "type": "service-features",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "truck", "color": "purple", "title": "Free Worldwide Shipping", "text": "On orders over $50" } },
+        "f2": { "type": "feature", "settings": { "icon": "return", "color": "pink", "title": "30-Day Return Policy", "text": "No hassle returns" } },
+        "f3": { "type": "feature", "settings": { "icon": "shield", "color": "blue", "title": "Secure Payment", "text": "100% secure checkout" } },
+        "f4": { "type": "feature", "settings": { "icon": "headset", "color": "yellow", "title": "24/7 Customer Support", "text": "We're here to help" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": {}
+    },
+    "deal": { "type": "deal-of-day", "settings": {} },
+    "banner": {
+      "type": "promo-banner",
+      "blocks": {
+        "b1": { "type": "brand", "settings": { "name": "AVELLE" } },
+        "b2": { "type": "brand", "settings": { "name": "M&Co" } },
+        "b3": { "type": "brand", "settings": { "name": "MONTÉ" } },
+        "b4": { "type": "brand", "settings": { "name": "LEVANT" } },
+        "b5": { "type": "brand", "settings": { "name": "GUISE" } },
+        "b6": { "type": "brand", "settings": { "name": "STRIDE" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4", "b5", "b6"],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "quote": "The lilac dress is even prettier in person, and it arrived in three days. Already ordered a second colour.", "author": "Maya R.", "product": "V-Neck Summer Dress", "rating": 5 } },
+        "r2": { "type": "review", "settings": { "quote": "Sizing was spot on and the return for my sister's order took two clicks. This is how online shopping should feel.", "author": "Jess L.", "product": "Denim Jacket", "rating": 5 } },
+        "r3": { "type": "review", "settings": { "quote": "Used the welcome code and got the skirt and blouse for less than one dress elsewhere. The colours are so cheerful.", "author": "Anika P.", "product": "Pleated Midi Skirt", "rating": 4 } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": {}
+    }
+  },
+  "order": ["hero", "categories", "trending", "features", "deal", "banner", "reviews"]
+}

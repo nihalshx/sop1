@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- unless page_title contains shop.name %} — {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    {%- liquid
+      assign font = settings.type_font
+      assign font_medium = font | font_modify: 'weight', '500'
+      assign font_semibold = font | font_modify: 'weight', '600'
+      assign font_bold = font | font_modify: 'weight', '700'
+    -%}
+    <style>
+      {{ font | font_face: font_display: 'swap' }}
+      {{ font_medium | font_face: font_display: 'swap' }}
+      {{ font_semibold | font_face: font_display: 'swap' }}
+      {{ font_bold | font_face: font_display: 'swap' }}
+
+      :root {
+        --font-body: {{ font.family }}, {{ font.fallback_families }};
+        --pink: {{ settings.color_accent }};
+        --pink-dark: {{ settings.color_accent | color_darken: 8 }};
+        --purple: {{ settings.color_secondary }};
+        --ink: {{ settings.color_ink }};
+      }
+    </style>
+
+    {{ content_for_header }}
+  </head>
+
+  <body data-page="{{ template.name }}">
+    <a class="sr-only" href="#main">Skip to content</a>
+    {% render 'icon-sprite' %}
+
+    {% sections 'header-group' %}
+
+    <main id="main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    <script>
+      window.theme = {
+        routes: {
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          root: {{ routes.root_url | json }}
+        },
+        designMode: {{ request.design_mode | json }}
+      };
+    </script>
+    <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </body>
+</html>
