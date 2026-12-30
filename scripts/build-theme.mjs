@@ -1,6 +1,7 @@
 // Assembles the Shopify theme from shopify-theme/ plus the shared stylesheet,
-// GSAP and default photos, then zips it to dist-theme/chronics-shopify-theme.zip
-// for uploading in Shopify admin. The zip is not published with the demo site.
+// GSAP and default photos, then zips it to shopify-theme/chronics-shopify-theme.zip
+// for uploading in Shopify admin. The zip lives in the repo only; it is not
+// published with the demo site.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
@@ -8,7 +9,7 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const src = resolve(root, 'shopify-theme');
 const out = resolve(root, 'dist-theme/chronics-theme');
-const zip = resolve(root, 'dist-theme/chronics-shopify-theme.zip');
+const zip = resolve(src, 'chronics-shopify-theme.zip');
 
 rmSync(resolve(root, 'dist-theme'), { recursive: true, force: true });
 for (const dir of ['layout', 'config', 'locales', 'snippets', 'sections', 'templates']) {
