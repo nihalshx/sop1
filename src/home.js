@@ -77,7 +77,10 @@ tick();
 setInterval(tick, 1000);
 
 /* ---------- Trending products: tabs + pages ---------- */
-const PER_PAGE = 5;
+// Fill whole rows at every width: 2 columns on phones, 3 on tablets, 5 on desktop
+const phone = window.matchMedia('(max-width: 720px)');
+const tablet = window.matchMedia('(max-width: 1080px)');
+const perPage = () => (phone.matches ? 4 : tablet.matches ? 6 : 5);
 let tab = 'best';
 let page = 0;
 const grid = $('#products');
@@ -85,8 +88,8 @@ const pagerDots = $('#pagerDots');
 
 function renderProducts(animate = true) {
   const list = lists[tab];
-  const pages = Math.ceil(list.length / PER_PAGE);
-  grid.innerHTML = list.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map(productCard).join('');
+  const pages = Math.ceil(list.length / perPage());
+  grid.innerHTML = list.slice(page * perPage(), (page + 1) * perPage()).map(productCard).join('');
   pagerDots.innerHTML = Array.from(
     { length: pages },
     (_, i) => `<button class="${i === page ? 'active' : ''}" data-page="${i}" aria-label="Products page ${i + 1}"></button>`,
@@ -95,7 +98,7 @@ function renderProducts(animate = true) {
 }
 
 function setPage(next) {
-  const pages = Math.ceil(lists[tab].length / PER_PAGE);
+  const pages = Math.ceil(lists[tab].length / perPage());
   page = (next + pages) % pages;
   renderProducts();
 }
@@ -120,6 +123,12 @@ pagerDots.addEventListener('click', (e) => {
 });
 
 renderProducts(false);
+[phone, tablet].forEach((mq) =>
+  mq.addEventListener('change', () => {
+    page = 0;
+    renderProducts(false);
+  }),
+);
 
 /* ---------- Hero slider ---------- */
 let slide = 0;

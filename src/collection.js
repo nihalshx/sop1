@@ -77,6 +77,11 @@ $('#clearFilters').addEventListener('click', () => {
   render();
 });
 
+$('#filterToggle').addEventListener('click', (e) => {
+  const open = $('#filters').classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+});
+
 render();
 
 if (motionOK) {

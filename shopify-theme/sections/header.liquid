@@ -14,7 +14,7 @@
       {%- endif -%}
     </a>
 
-    <nav class="main-nav" aria-label="Main">
+    <nav class="main-nav" id="main-nav" aria-label="Main">
       {%- for link in section.settings.menu.links -%}
         <a href="{{ link.url }}" {% if link.active or link.child_active %}class="active" aria-current="page"{% endif %}>
           {{- link.title | escape -}}
@@ -26,6 +26,9 @@
     </nav>
 
     <div class="header-actions">
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
       <a class="icon-btn" href="{{ routes.search_url }}" aria-label="Search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
       </a>

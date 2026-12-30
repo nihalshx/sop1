@@ -15,6 +15,30 @@
   var $ = function (s, root) { return (root || document).querySelector(s); };
   var $$ = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
 
+  /* ---------- Phone and tablet menu, filter toggle ---------- */
+  var menuToggle = $('[data-menu-toggle]');
+  var header = $('.header');
+  if (menuToggle && header) {
+    var setMenu = function (open) {
+      header.classList.toggle('nav-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    };
+    menuToggle.addEventListener('click', function () { setMenu(!header.classList.contains('nav-open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('nav-open')) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+  }
+  var filterToggle = $('[data-filter-toggle]');
+  if (filterToggle) {
+    filterToggle.addEventListener('click', function () {
+      var open = $('#filters').classList.toggle('open');
+      filterToggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+
   /* ---------- Cart ---------- */
   function paintCartCount(count, bump) {
     $$('[data-cart-count]').forEach(function (el) {

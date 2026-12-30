@@ -311,3 +311,11 @@ label.size {
 .footer a[href*='shopify'] {
   text-decoration: underline;
 }
+
+/* Featured tabs are a teaser with a "View All" button, so on phones an odd
+   last card is dropped to keep the two-column rows complete. */
+@media (max-width: 720px) {
+  .tab-panel .product:last-child:nth-child(odd) {
+    display: none;
+  }
+}

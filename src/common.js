@@ -168,6 +168,21 @@ export function initChrome() {
   paintCartCount();
   initOffer();
 
+  // Phone and tablet menu
+  const menuToggle = $('#menuToggle');
+  const setMenu = (open) => {
+    $('.header').classList.toggle('nav-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  };
+  menuToggle.addEventListener('click', () => setMenu(!$('.header').classList.contains('nav-open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('.header').classList.contains('nav-open')) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  $('#mainNav').addEventListener('click', (e) => e.target.closest('a') && setMenu(false));
+
   // Wishlist hearts and "Add to Cart" buttons anywhere on the page
   document.addEventListener('click', (e) => {
     const wish = e.target.closest('[data-wish]');

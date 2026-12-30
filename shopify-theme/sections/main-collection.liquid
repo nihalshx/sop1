@@ -13,7 +13,7 @@
 {%- paginate collection.products by section.settings.per_page -%}
   <section class="container shop{% if collection.filters == empty %} shop-wide{% endif %}">
     {%- if collection.filters != empty -%}
-      <aside class="filters" aria-label="Filters">
+      <aside class="filters" id="filters" aria-label="Filters">
         <form id="filter-form" data-filter-form>
           {%- for filter in collection.filters -%}
             <div class="filter-group">
@@ -52,6 +52,12 @@
 
     <div class="shop-main">
       <div class="shop-bar">
+        {%- if collection.filters != empty -%}
+          <button class="btn btn-outline filter-toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="filters">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg>
+            Filters
+          </button>
+        {%- endif -%}
         <p role="status">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
         <label class="sort">
           Sort by

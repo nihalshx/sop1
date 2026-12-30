@@ -24,7 +24,7 @@
       </section>
 
       <section class="container shop">
-        <aside class="filters" aria-label="Filters">
+        <aside class="filters" id="filters" aria-label="Filters">
           <div class="filter-group">
             <h2>Category</h2>
             <div id="catFilters" class="filter-list"></div>
@@ -44,6 +44,7 @@
 
         <div class="shop-main">
           <div class="shop-bar">
+            <button class="btn btn-outline filter-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="filters"><svg class="ico" viewBox="0 0 24 24"><use href="#i-filter" /></svg> Filters</button>
             <p id="resultCount" role="status"></p>
             <label class="sort">Sort by
               <select id="sortBy">
