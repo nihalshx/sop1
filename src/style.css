@@ -1,0 +1,191 @@
+:root {
+  --bg: #0d0f14;
+  --surface: #161a22;
+  --text: #f2f4f8;
+  --muted: #9aa3b2;
+  --accent: #7cf29c;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--text);
+}
+
+section {
+  padding: 6rem clamp(1.25rem, 5vw, 4rem);
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.orb {
+  position: absolute;
+  right: -6rem;
+  top: 18%;
+  width: clamp(16rem, 40vw, 30rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent), transparent 65%);
+  opacity: 0.35;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+/* Each line clips its inner span so text slides up from behind a mask */
+.headline .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.headline .line > span {
+  display: inline-block;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 1.75rem 0 2.25rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #08110b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta:focus-visible,
+.nav a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+h2 {
+  margin: 0 0 2.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.75rem;
+  border: 1px solid #252b36;
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+code {
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+.motion {
+  min-height: 80vh;
+}
+
+.track {
+  padding: 1.5rem;
+  border: 1px dashed #2c3340;
+  border-radius: 1rem;
+}
+
+.box {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+}
+
+.footer {
+  padding: 3rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

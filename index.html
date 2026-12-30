@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sop1</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <span class="brand">sop1</span>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#motion">Motion</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="orb" aria-hidden="true"></div>
+        <p class="eyebrow">Powered by GSAP</p>
+        <h1 class="headline">
+          <span class="line"><span>Motion that</span></span>
+          <span class="line"><span>feels alive.</span></span>
+        </h1>
+        <p class="lede">
+          A starter site with GSAP wired in: an intro timeline, scroll-triggered
+          reveals, and a scrubbed animation. Replace this copy with your own.
+        </p>
+        <a class="cta" href="#features">See it move</a>
+      </section>
+
+      <section id="features" class="features">
+        <h2 class="reveal">What's included</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Timelines</h3>
+            <p>The hero sequences its headline, copy, and button with one <code>gsap.timeline()</code>.</p>
+          </article>
+          <article class="card">
+            <h3>ScrollTrigger</h3>
+            <p>These cards stagger in as they enter the viewport.</p>
+          </article>
+          <article class="card">
+            <h3>Reduced motion</h3>
+            <p>Animations are skipped for visitors who ask for less motion.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="motion" class="motion">
+        <h2 class="reveal">Scrubbed to your scroll</h2>
+        <div class="track">
+          <div class="box" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Built with GSAP + Vite</footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
