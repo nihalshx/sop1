@@ -328,12 +328,13 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(105deg, #e9e0ff 0%, #d5c5ff 55%, #c3adff 100%);
+  /* ends on the hero photo's own backdrop colour so the two blend */
+  background: linear-gradient(90deg, #f0e5ff 0%, #e3cdff 46%);
   transition: background 0.6s;
 }
 
 .hero[data-tone='peach'] {
-  background: linear-gradient(105deg, #fff0e2 0%, #ffd9c2 55%, #ffc3b0 100%);
+  background: linear-gradient(90deg, #ffe4d3 0%, #ffcbad 46%);
 }
 
 .hero-inner {
@@ -592,23 +593,23 @@ button {
 }
 
 .tone-pink {
-  background: #ffd3e0;
+  background: #ffb9e3;
 }
 
 .tone-blue {
-  background: #cfe3fb;
+  background: #92cded;
 }
 
 .tone-peach {
-  background: #ffdcd2;
+  background: #ffd5b7;
 }
 
 .tone-yellow {
-  background: #ffe9a6;
+  background: #fbea8e;
 }
 
 .tone-rose {
-  background: #ffd0e2;
+  background: #fab2d1;
 }
 
 .promo-photo {
@@ -1000,7 +1001,7 @@ button {
   position: relative;
   overflow: hidden;
   padding-bottom: 1.5rem;
-  background: linear-gradient(105deg, #ffe3e3 0%, #ffcfd6 55%, #ffc2cf 100%);
+  background: linear-gradient(90deg, #ffdbe9 0%, #ffc1db 46%);
 }
 
 .banner-inner {
@@ -1145,7 +1146,7 @@ button {
   display: grid;
   place-items: center;
   min-height: 320px;
-  background: linear-gradient(160deg, #e9e0ff, #c9b6ff);
+  background: #ddcbf7;
 }
 
 .offer-photo {
